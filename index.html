@@ -1,266 +1,255 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Bom Gole - Depósito de Bebidas</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bom Gole - Sistema de Gestão</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0b0b0b; color: #fff; }
+        :root { --gold: #f9a825; --dark: #111; --danger: #e53935; --info: #2196f3; }
 
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+        #inicio { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .inicio-box { background: #000; padding: 50px; width: 420px; border-radius: 12px; text-align: center; box-shadow: 0 0 40px rgba(249,168,37,.25); }
+        .inicio-box h1 { color: var(--gold); margin-bottom: 30px; }
+        .inicio-box button { width: 100%; padding: 14px; background: var(--gold); border: none; font-weight: bold; cursor: pointer; border-radius: 6px; font-size: 1.1em; }
 
-body { background: #000; color: #fff; }
+        #sistema { display: none; min-height: 100vh; }
+        header { padding: 15px 30px; background: #000; border-bottom: 2px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
+        header h1 { color: var(--gold); font-size: 1.5rem; }
+        
+        .layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 70px); }
+        aside { background: #000; border-right: 1px solid #333; padding: 20px; }
+        aside button { width: 100%; margin-bottom: 12px; padding: 12px; background: #111; color: #fff; border: 1px solid var(--gold); cursor: pointer; border-radius: 5px; text-align: left; }
+        aside button:hover { background: var(--gold); color: #000; }
 
-header {
-    text-align: center;
-    padding: 20px;
-    border-bottom: 2px solid #f9a825;
-}
-header h1 { color: #f9a825; }
+        main { padding: 30px; background: #0b0b0b; }
+        section { background: var(--dark); padding: 25px; border-radius: 12px; border: 1px solid #222; }
+        section h2 { color: var(--gold); margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
 
-.container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    padding: 30px;
-}
-
-section {
-    background: #111;
-    padding: 20px;
-    border-radius: 8px;
-}
-
-h2 { color: #f9a825; margin-bottom: 15px; }
-
-input {
-    width: 100%;
-    padding: 8px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-    border: none;
-}
-
-button {
-    background: #f9a825;
-    color: #000;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-table { width: 100%; border-collapse: collapse; }
-
-th {
-    background: #f9a825;
-    color: #000;
-    padding: 8px;
-}
-
-td {
-    padding: 8px;
-    border-bottom: 1px solid #333;
-    text-align: center;
-}
-
-.acoes { display: flex; gap: 5px; justify-content: center; }
-
-.finalizar { margin-top: 35px; text-align: center; }
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.85);
-    justify-content: center;
-    align-items: center;
-}
-
-.modal-content {
-    background: #fff;
-    color: #000;
-    padding: 20px;
-    width: 320px;
-    border-radius: 8px;
-}
-</style>
+        input { width: 100%; padding: 12px; margin-top: 5px; border-radius: 5px; border: 1px solid #333; background: #000; color: #fff; }
+        .btn-acao { background: var(--gold); border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
+        
+        .table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .table th { background: var(--gold); color: #000; padding: 12px; text-align: left; }
+        .table td { padding: 12px; border-bottom: 1px solid #333; }
+        
+        .qtd-control { display: flex; align-items: center; gap: 10px; justify-content: center; }
+        .btn-qtd { background: #333; color: white; border: 1px solid var(--gold); padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        .btn-qtd:hover { background: var(--gold); color: #000; }
+        
+        .btn-add { background: #4caf50; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+        .btn-edit { background: var(--info); color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+        .btn-del { background: var(--danger); color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+        
+        .acoes-flex { display: flex; gap: 5px; }
+    </style>
 </head>
-
 <body>
 
-<header><h1>Bom Gole</h1></header>
+<div id="inicio"><div class="inicio-box"><h1>Bom Gole</h1><button onclick="entrar()">ENTRAR NO SISTEMA</button></div></div>
 
-<div class="container">
+<div id="sistema">
+    <header><h1>Bom Gole - Gestão</h1><span id="data-atual"></span></header>
+    <div class="layout">
+        <aside>
+            <button onclick="mostrar('cadastro')">➕ Cadastrar Produto</button>
+            <button onclick="mostrar('estoque')">📦 Estoque</button>
+            <button onclick="mostrar('fechamento')">📄 Fechamento/Venda</button>
+        </aside>
+        <main>
+            <section id="cadastro" style="display:none">
+                <h2>Novo Produto</h2>
+                <input id="nome" type="text" placeholder="Nome do Produto">
+                <input id="compra" type="number" step="0.01" placeholder="Compra (R$)">
+                <input id="venda" type="number" step="0.01" placeholder="Venda (R$)">
+                <input id="quantidade" type="number" placeholder="Estoque Inicial">
+                <button class="btn-acao" onclick="adicionarProduto()">SALVAR NO ESTOQUE</button>
+            </section>
 
-<section>
-    <h2>Cadastrar Produto</h2>
-    <input id="nome" placeholder="Produto">
-    <input id="compra" type="number" placeholder="Valor de compra">
-    <input id="venda" type="number" placeholder="Valor de venda">
-    <button onclick="adicionarProduto()">Adicionar</button>
-</section>
+            <section id="estoque">
+                <h2>Produtos em Estoque</h2>
+                <table class="table">
+                    <thead><tr><th>Produto</th><th>Estoque</th><th>Preço</th><th>Ação</th></tr></thead>
+                    <tbody id="listaProdutos"></tbody>
+                </table>
+            </section>
 
-<section>
-    <h2>Produtos</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Produto</th>
-                <th>Preço</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody id="listaProdutos"></tbody>
-    </table>
-</section>
-
-<section>
-    <h2>Carrinho</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Produto</th>
-                <th>Qtd</th>
-                <th>Valor</th>
-                <th>Ação</th>
-            </tr>
-        </thead>
-        <tbody id="listaCarrinho"></tbody>
-    </table>
-
-    <div class="finalizar">
-        <button onclick="finalizarVenda()">Finalizar Venda</button>
+            <section id="fechamento" style="display:none">
+                <h2>Carrinho de Venda</h2>
+                <table class="table">
+                    <thead><tr><th>Produto</th><th>Quantidade</th><th>Subtotal</th><th>Ação</th></tr></thead>
+                    <tbody id="listaCarrinho"></tbody>
+                </table>
+                <div style="margin-top: 20px; text-align: right;">
+                    <h3 id="totalVenda" style="color: var(--gold);">Total: R$ 0,00</h3>
+                    <button class="btn-acao" style="width: auto;" onclick="finalizarVenda()">FINALIZAR VENDA</button>
+                </div>
+            </section>
+        </main>
     </div>
-</section>
-
-<section>
-    <h2>Fechamento do Dia</h2>
-    <button onclick="fechamentoDia()">Gerar Fechamento</button>
-    <p id="relatorio"></p>
-</section>
-
-</div>
-
-<div class="modal" id="modal">
-    <div class="modal-content" id="nota"></div>
 </div>
 
 <script>
-let produtos = [];
-let carrinho = [];
-let vendasDia = [];
+    let produtos = JSON.parse(localStorage.getItem('produtos')) || [];
+    let carrinho = [];
 
-// PRODUTOS
-function adicionarProduto() {
-    if (!nome.value || !compra.value || !venda.value) return;
+    document.getElementById('data-atual').innerText = new Date().toLocaleDateString('pt-BR');
 
-    produtos.push({
-        nome: nome.value,
-        compra: +compra.value,
-        venda: +venda.value
-    });
+    function entrar() {
+        document.getElementById('inicio').style.display = 'none';
+        document.getElementById('sistema').style.display = 'block';
+        renderProdutos();
+    }
 
-    nome.value = compra.value = venda.value = "";
-    renderProdutos();
-}
+    function mostrar(id) {
+        ['cadastro', 'estoque', 'fechamento'].forEach(s => document.getElementById(s).style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        if(id === 'estoque') renderProdutos();
+        if(id === 'fechamento') renderCarrinho();
+    }
 
-function removerProduto(i) {
-    produtos.splice(i, 1);
-    renderProdutos();
-}
+    function adicionarProduto() {
+        const nome = document.getElementById('nome').value;
+        const compra = parseFloat(document.getElementById('compra').value);
+        const venda = parseFloat(document.getElementById('venda').value);
+        const qtd = parseInt(document.getElementById('quantidade').value);
 
-function renderProdutos() {
-    listaProdutos.innerHTML = "";
-    produtos.forEach((p, i) => {
-        listaProdutos.innerHTML += `
-        <tr>
-            <td>${p.nome}</td>
-            <td>R$ ${p.venda.toFixed(2)}</td>
-            <td class="acoes">
-                <button onclick="addCarrinho(${i})">+</button>
-                <button onclick="removerProduto(${i})">🗑</button>
-            </td>
-        </tr>`;
-    });
-}
+        if (!nome || isNaN(compra) || isNaN(venda) || isNaN(qtd)) return alert("Preencha tudo!");
 
-// CARRINHO
-function addCarrinho(i) {
-    const item = carrinho.find(c => c.nome === produtos[i].nome);
-    if (item) item.qtd++;
-    else carrinho.push({ ...produtos[i], qtd: 1 });
+        produtos.push({ nome, compra, venda, qtd });
+        salvarDados();
+        
+        ['nome', 'compra', 'venda', 'quantidade'].forEach(id => document.getElementById(id).value = '');
+        alert("Produto cadastrado!");
+        mostrar('estoque');
+    }
 
-    renderCarrinho();
-}
+    function renderProdutos() {
+        const tbody = document.getElementById('listaProdutos');
+        tbody.innerHTML = '';
+        produtos.forEach((p, i) => {
+            tbody.innerHTML += `<tr>
+                <td>${p.nome}</td>
+                <td><strong>${p.qtd}</strong></td>
+                <td>R$ ${p.venda.toFixed(2)}</td>
+                <td>
+                    <div class="acoes-flex">
+                        <button class="btn-add" title="Vender" onclick="adicionarAoCarrinho(${i})">Vender ➕</button>
+                        <button class="btn-edit" title="Editar Estoque" onclick="editarEstoque(${i})">✏️</button>
+                        <button class="btn-del" title="Excluir" onclick="excluirProduto(${i})">🗑</button>
+                    </div>
+                </td>
+            </tr>`;
+        });
+    }
 
-function alterarQtd(i, qtd) {
-    carrinho[i].qtd = qtd;
-    renderCarrinho();
-}
+    // NOVA FUNÇÃO: Editar quantidade diretamente
+    function editarEstoque(index) {
+        const produto = produtos[index];
+        const novaQtd = prompt(`Editar estoque de "${produto.nome}":`, produto.qtd);
+        
+        if (novaQtd !== null) {
+            const qtdNum = parseInt(novaQtd);
+            if (!isNaN(qtdNum) && qtdNum >= 0) {
+                produtos[index].qtd = qtdNum;
+                salvarDados();
+                renderProdutos();
+            } else {
+                alert("Por favor, insira um número válido (mínimo 0).");
+            }
+        }
+    }
 
-function removerCarrinho(i) {
-    carrinho.splice(i, 1);
-    renderCarrinho();
-}
+    function adicionarAoCarrinho(index) {
+        const prod = produtos[index];
+        if (prod.qtd <= 0) return alert("Sem estoque!");
 
-function renderCarrinho() {
-    listaCarrinho.innerHTML = "";
-    carrinho.forEach((c, i) => {
-        listaCarrinho.innerHTML += `
-        <tr>
-            <td>${c.nome}</td>
-            <td><input type="number" min="1" value="${c.qtd}" 
-                onchange="alterarQtd(${i}, this.value)"></td>
-            <td>R$ ${(c.venda * c.qtd).toFixed(2)}</td>
-            <td><button onclick="removerCarrinho(${i})">🗑</button></td>
-        </tr>`;
-    });
-}
+        const itemNoCarrinho = carrinho.find(c => c.nome === prod.nome);
+        if (itemNoCarrinho) {
+            alterarQtd(carrinho.indexOf(itemNoCarrinho), 1);
+        } else {
+            prod.qtd--; 
+            carrinho.push({ ...prod, qtdVenda: 1, originalIndex: index });
+            salvarDados();
+            alert("Adicionado ao carrinho!");
+            renderProdutos(); // Atualiza a contagem na tela de estoque
+        }
+    }
 
-// VENDA
-function finalizarVenda() {
-    if (carrinho.length === 0) return;
+    function renderCarrinho() {
+        const tbody = document.getElementById('listaCarrinho');
+        tbody.innerHTML = '';
+        let total = 0;
 
-    let total = 0, lucro = 0;
-    let texto = "<h3>NOTA DE VENDA</h3>";
+        carrinho.forEach((item, i) => {
+            const subtotal = item.qtdVenda * item.venda;
+            total += subtotal;
+            tbody.innerHTML += `<tr>
+                <td>${item.nome}</td>
+                <td>
+                    <div class="qtd-control">
+                        <button class="btn-qtd" onclick="alterarQtd(${i}, -1)">-</button>
+                        <span>${item.qtdVenda}</span>
+                        <button class="btn-qtd" onclick="alterarQtd(${i}, 1)">+</button>
+                    </div>
+                </td>
+                <td>R$ ${subtotal.toFixed(2)}</td>
+                <td><button class="btn-del" onclick="removerItemCarrinho(${i})">❌</button></td>
+            </tr>`;
+        });
+        document.getElementById('totalVenda').innerText = `Total: R$ ${total.toFixed(2)}`;
+    }
 
-    carrinho.forEach(c => {
-        total += c.venda * c.qtd;
-        lucro += (c.venda - c.compra) * c.qtd;
-        texto += `<p>${c.qtd}x ${c.nome} - R$ ${(c.venda * c.qtd).toFixed(2)}</p>`;
-    });
+    function alterarQtd(index, valor) {
+        const item = carrinho[index];
+        const prodEstoque = produtos.find(p => p.nome === item.nome);
 
-    texto += `<hr>
-        <p>Total: R$ ${total.toFixed(2)}</p>
-        <p>Lucro: R$ ${lucro.toFixed(2)}</p>
-        <button onclick="window.print()">Imprimir</button>
-        <button onclick="fechar()">Fechar</button>`;
+        if (valor === 1) { 
+            if (prodEstoque.qtd > 0) {
+                prodEstoque.qtd--;
+                item.qtdVenda++;
+            } else {
+                alert("Estoque máximo atingido!");
+            }
+        } else if (valor === -1) { 
+            if (item.qtdVenda > 1) {
+                prodEstoque.qtd++;
+                item.qtdVenda--;
+            }
+        }
+        salvarDados();
+        renderCarrinho();
+    }
 
-    nota.innerHTML = texto;
-    modal.style.display = "flex";
+    function removerItemCarrinho(i) {
+        const item = carrinho[i];
+        const prodEstoque = produtos.find(p => p.nome === item.nome);
+        if (prodEstoque) prodEstoque.qtd += item.qtdVenda;
+        carrinho.splice(i, 1);
+        salvarDados();
+        renderCarrinho();
+    }
 
-    vendasDia.push({ total, lucro });
-    carrinho = [];
-    renderCarrinho();
-}
+    function finalizarVenda() {
+        if (carrinho.length === 0) return alert("Carrinho vazio!");
+        carrinho = [];
+        salvarDados();
+        alert("Venda realizada com sucesso!");
+        mostrar('estoque');
+    }
 
-function fechar() {
-    modal.style.display = "none";
-}
+    function excluirProduto(i) {
+        if (confirm("Deseja realmente excluir este produto?")) {
+            produtos.splice(i, 1);
+            salvarDados();
+            renderProdutos();
+        }
+    }
 
-// FECHAMENTO
-function fechamentoDia() {
-    let total = vendasDia.reduce((s,v)=>s+v.total,0);
-    let lucro = vendasDia.reduce((s,v)=>s+v.lucro,0);
-
-    relatorio.innerHTML = `
-        <br>Vendas do dia: ${vendasDia.length}
-        <br>Total vendido: R$ ${total.toFixed(2)}
-        <br>Lucro do dia: R$ ${lucro.toFixed(2)}
-    `;
-
-    vendasDia = [];
-}
+    function salvarDados() {
+        localStorage.setItem('produtos', JSON.stringify(produtos));
+    }
 </script>
-
 </body>
 </html>
