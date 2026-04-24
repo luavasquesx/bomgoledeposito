@@ -1,0 +1,91 @@
+# 🍺 Bom Gole - Sistema de Gestão
+
+> Sistema web simples e eficiente para controle de estoque e vendas de um depósito de bebidas.
+
+O Bom Gole é um sistema de gestão desenvolvido para facilitar o controle de produtos, estoque e vendas em pequenos comércios, como depósitos de bebidas.
+
+O sistema permite:
+
+* Cadastro de produtos com preço de compra e venda
+* Controle de estoque em tempo real
+* Criação de carrinho de vendas
+* Geração de recibo com cálculo automático de lucro
+
+## 🚀 Funcionalidades
+
+* ✅ Cadastro de produtos
+* ✅ Controle de estoque com alerta de baixo estoque
+* ✅ Edição e exclusão de produtos
+* ✅ Carrinho de vendas interativo
+* ✅ Controle de quantidade (+ e -)
+* ✅ Cálculo automático de total e lucro
+* ✅ Geração de recibo de venda (nota simples)
+* ✅ Armazenamento local (LocalStorage)
+
+## 🛠️ Tecnologias utilizadas
+
+* HTML5
+* CSS3
+* JavaScript (Vanilla)
+* LocalStorage
+
+## ⚙️ Como executar o projeto
+
+### 🔧 Pré-requisitos
+
+* Navegador atualizado (Google Chrome, Edge, etc.)
+
+### ▶️ Rodando o projeto
+
+```bash
+# Clone o repositório
+git clone https://github.com/seu-usuario/bom-gole.git
+
+# Acesse a pasta
+cd bom-gole
+
+# Abra o arquivo index.html no navegador
+```
+## 📂 Estrutura do projeto
+
+```bash
+📦 bom-gole
+ ┣ 📜 index.html
+ ┗ 📂 assets (opcional para imagens)
+```
+## 💡 Como usar
+
+1. Clique em **Entrar no sistema**
+2. Cadastre seus produtos
+3. Acesse o estoque
+4. Clique em **Vender ➕** para adicionar ao carrinho
+5. Vá em **Fechamento/Venda**
+6. Finalize a venda para gerar o recibo
+
+## 📈 Melhorias futuras
+
+* [ ] Sistema de login
+* [ ] Relatório de vendas
+* [ ] Integração com banco de dados
+* [ ] Versão mobile otimizada
+* [ ] Impressão real da nota
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas!
+
+```bash
+# Faça um fork
+# Crie uma branch (git checkout -b feature/minha-feature)
+# Commit (git commit -m 'Minha melhoria')
+# Push (git push origin minha-feature)
+# Abra um Pull Request
+```
+## 📄 Licença
+
+Este projeto está sob a licença MIT.
+
+Feito por: 👩‍💻 Luana Vasques
+📧 Email: luanavasquesx@gmail.com  
+📱 WhatsApp: (71) 9296-8165
+
