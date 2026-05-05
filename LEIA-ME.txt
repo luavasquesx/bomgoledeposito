@@ -1,0 +1,20 @@
+Bom Gole - site organizado
+
+Arquivos:
+- index.html
+- style.css
+- script.js
+- sucesso.html
+- img/oficial.webp
+- img/cervas.png
+
+Importante:
+1. Coloque as imagens dentro da pasta img:
+   - oficial.webp
+   - cervas.png
+
+2. O formulário usa FormSubmit com este e-mail:
+   depoositobomgole@gmail.com
+
+3. No primeiro envio, o FormSubmit envia um e-mail de confirmação.
+   É preciso confirmar para ativar os envios.
