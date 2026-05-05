@@ -1,279 +1,254 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bom Gole - Sistema de Gestão</title>
-    <style>
-        /* Mantendo seu CSS original e adicionando o estilo da Nota */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: #0b0b0b; color: #fff; }
-        :root { --gold: #f9a825; --dark: #111; --danger: #e53935; --info: #2196f3; --success: #4caf50; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        #inicio { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-        .inicio-box { background: #000; padding: 50px; width: 420px; border-radius: 12px; text-align: center; box-shadow: 0 0 40px rgba(249,168,37,.25); }
-        .inicio-box h1 { color: var(--gold); margin-bottom: 30px; }
-        .inicio-box button { width: 100%; padding: 14px; background: var(--gold); border: none; font-weight: bold; cursor: pointer; border-radius: 6px; font-size: 1.1em; }
+  <title>Bom Gole | Depósito de Bebidas</title>
+  <meta name="description" content="Bom Gole Depósito de Bebidas - cerveja sempre gelada, sempre é um Bom Gole." />
 
-        #sistema { display: none; min-height: 100vh; }
-        header { padding: 15px 30px; background: #000; border-bottom: 2px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
-        header h1 { color: var(--gold); font-size: 1.5rem; }
-        
-        .layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 70px); }
-        aside { background: #000; border-right: 1px solid #333; padding: 20px; }
-        aside button { width: 100%; margin-bottom: 12px; padding: 12px; background: #111; color: #fff; border: 1px solid var(--gold); cursor: pointer; border-radius: 5px; text-align: left; }
-        aside button:hover { background: var(--gold); color: #000; }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
 
-        main { padding: 30px; background: #0b0b0b; }
-        section { background: var(--dark); padding: 25px; border-radius: 12px; border: 1px solid #222; margin-bottom: 20px; }
-        section h2 { color: var(--gold); margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
-
-        input { width: 100%; padding: 12px; margin-top: 5px; border-radius: 5px; border: 1px solid #333; background: #000; color: #fff; margin-bottom: 10px; }
-        .btn-acao { background: var(--gold); border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
-        
-        .table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .table th { background: var(--gold); color: #000; padding: 12px; text-align: left; }
-        .table td { padding: 12px; border-bottom: 1px solid #333; }
-        
-        /* Modal da Nota Fiscal */
-        #modalNota { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); }
-        .nota-content { background: #fff; color: #000; margin: 5% auto; padding: 20px; width: 350px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; }
-        .nota-header { border-bottom: 1px dashed #000; text-align: center; padding-bottom: 10px; }
-        .nota-footer { border-top: 1px dashed #000; margin-top: 10px; padding-top: 10px; }
-        .linha-nota { display: flex; justify-content: space-between; margin: 5px 0; }
-        .lucro-destaque { color: green; font-weight: bold; margin-top: 5px; }
-        
-        .btn-imprimir { background: #333; color: white; border: none; padding: 10px; width: 100%; margin-top: 15px; cursor: pointer; }
-
-        .qtd-control { display: flex; align-items: center; gap: 10px; justify-content: center; }
-        .btn-qtd { background: #333; color: white; border: 1px solid var(--gold); padding: 5px 10px; cursor: pointer; border-radius: 3px; }
-        .btn-add { background: var(--success); color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
-        .btn-edit { background: var(--info); color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
-        .btn-del { background: var(--danger); color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
-        .acoes-flex { display: flex; gap: 5px; }
-    </style>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-
-<div id="inicio"><div class="inicio-box"><h1>Bom Gole</h1><button onclick="entrar()">ENTRAR NO SISTEMA</button></div></div>
-
-<div id="modalNota">
-    <div class="nota-content" id="conteudoNota">
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="Bom Gole">
+        <img src="img/oficial.webp" alt="Logo Bom Gole">
+        <div class="brand-text">
+          <strong>Bom Gole</strong>
+          <span>Depósito de Bebidas</span>
         </div>
-</div>
+      </a>
 
-<div id="sistema">
-    <header><h1>Bom Gole - Gestão</h1><span id="data-atual"></span></header>
-    <div class="layout">
-        <aside>
-            <button onclick="mostrar('cadastro')">➕ Cadastrar Produto</button>
-            <button onclick="mostrar('estoque')">📦 Estoque</button>
-            <button onclick="mostrar('fechamento')">📄 Fechamento/Venda</button>
-        </aside>
-        <main>
-            <section id="cadastro" style="display:none">
-                <h2>Novo Produto</h2>
-                <input id="nome" type="text" placeholder="Nome do Produto">
-                <input id="compra" type="number" step="0.01" placeholder="Preço de Compra (R$)">
-                <input id="venda" type="number" step="0.01" placeholder="Preço de Venda (R$)">
-                <input id="quantidade" type="number" placeholder="Estoque Inicial">
-                <button class="btn-acao" onclick="adicionarProduto()">SALVAR NO ESTOQUE</button>
-            </section>
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#atendimento">Atendimento</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#contato">Contato</a>
 
-            <section id="estoque">
-                <h2>Produtos em Estoque</h2>
-                <table class="table">
-                    <thead><tr><th>Produto</th><th>Estoque</th><th>Preço</th><th>Ação</th></tr></thead>
-                    <tbody id="listaProdutos"></tbody>
-                </table>
-            </section>
+        <a class="nav-icon whatsapp-icon" href="https://wa.me/5571992968165?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Bom%20Gole!" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M16 .6C7.5.6.6 7.5.6 16c0 2.8.7 5.5 2.1 7.9L.6 31.4l7.7-2c2.3 1.3 4.9 2 7.6 2 8.5 0 15.4-6.9 15.4-15.4S24.5.6 16 .6zm0 28.2c-2.4 0-4.7-.7-6.6-1.9l-.5-.3-4.6 1.2 1.2-4.5-.3-.5c-1.3-2-2-4.3-2-6.7C3.2 9 9 3.2 16 3.2S28.8 9 28.8 16 23 28.8 16 28.8zm7-9.5c-.4-.2-2.3-1.1-2.6-1.2-.3-.1-.5-.2-.7.2-.2.3-.8 1.2-1 1.4-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-1-1.6-2.1-1.8-2.4-.2-.3 0-.5.1-.7.1-.1.3-.3.5-.6.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6 0-.2-.7-1.8-1-2.4-.3-.6-.6-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.7c.2.3 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.3 1.5.3 2.1.2.6-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
+          </svg>
+        </a>
 
-            <section id="fechamento" style="display:none">
-                <h2>Carrinho de Venda</h2>
-                <table class="table">
-                    <thead><tr><th>Produto</th><th>Quantidade</th><th>Subtotal</th><th>Ação</th></tr></thead>
-                    <tbody id="listaCarrinho"></tbody>
-                </table>
-                <div style="margin-top: 20px; text-align: right;">
-                    <h3 id="totalVenda" style="color: var(--gold);">Total: R$ 0,00</h3>
-                    <button class="btn-acao" style="width: auto;" onclick="finalizarVenda()">FINALIZAR VENDA</button>
-                </div>
-            </section>
-        </main>
+        <a class="nav-icon instagram-icon" href="https://instagram.com/soubomgole" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm5 2.5A5.5 5.5 0 1 0 17.5 12 5.5 5.5 0 0 0 12 6.5zm0 2A3.5 3.5 0 1 1 8.5 12 3.5 3.5 0 0 1 12 8.5zm4.8-2.3a1.2 1.2 0 1 0 1.2 1.2 1.2 1.2 0 0 0-1.2-1.2z"/>
+          </svg>
+        </a>
+      </nav>
     </div>
-</div>
+  </header>
 
-<script>
-    let produtos = JSON.parse(localStorage.getItem('produtos')) || [];
-    let carrinho = [];
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="status"><span class="pulse"></span> Aberto para atendimento</div>
 
-    document.getElementById('data-atual').innerText = new Date().toLocaleDateString('pt-BR');
+          <h1>Bom Gole</h1>
 
-    function entrar() {
-        document.getElementById('inicio').style.display = 'none';
-        document.getElementById('sistema').style.display = 'block';
-        renderProdutos();
-    }
+          <p class="slogan">Cerveja sempre gelada, <strong>sempre é um Bom Gole.</strong></p>
 
-    function mostrar(id) {
-        ['cadastro', 'estoque', 'fechamento'].forEach(s => document.getElementById(s).style.display = 'none');
-        document.getElementById(id).style.display = 'block';
-        if(id === 'estoque') renderProdutos();
-        if(id === 'fechamento') renderCarrinho();
-    }
+          <p class="subtitle">
+            Seu ponto certo para bebidas geladas, atendimento prático e aquele preço justo para completar o churrasco, a resenha, o almoço em família ou o fim de semana.
+          </p>
 
-    function adicionarProduto() {
-        const nome = document.getElementById('nome').value;
-        const compra = parseFloat(document.getElementById('compra').value);
-        const venda = parseFloat(document.getElementById('venda').value);
-        const qtd = parseInt(document.getElementById('quantidade').value);
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5571992968165?text=Ol%C3%A1%2C%20quero%20falar%20com%20o%20Bom%20Gole!" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn-outline" href="https://instagram.com/soubomgole" target="_blank" rel="noopener">Ver Instagram</a>
+          </div>
 
-        if (!nome || isNaN(compra) || isNaN(venda) || isNaN(qtd)) return alert("Preencha tudo!");
+          <div class="mini-info">
+            <div class="mini-card"><b>Gelada</b><span>Bebidas prontas para levar</span></div>
+            <div class="mini-card"><b>Prático</b><span>Atendimento rápido</span></div>
+            <div class="mini-card"><b>Bom preço</b><span>Ideal para sua ocasião</span></div>
+          </div>
+        </div>
 
-        produtos.push({ nome, compra, venda, qtd });
-        salvarDados();
-        
-        ['nome', 'compra', 'venda', 'quantidade'].forEach(id => document.getElementById(id).value = '');
-        alert("Produto cadastrado!");
-        mostrar('estoque');
-    }
+        <div class="hero-visual" aria-hidden="true">
+          <div class="floating-tag tag-1">🍻 Cerveja gelada</div>
+          <div class="floating-tag tag-2">📍 Plataforma</div>
+          <div class="floating-tag tag-3">⚡ Atendimento rápido</div>
 
-    function renderProdutos() {
-        const tbody = document.getElementById('listaProdutos');
-        tbody.innerHTML = '';
-        produtos.forEach((p, i) => {
-            tbody.innerHTML += `<tr>
-                <td>${p.nome}</td>
-                <td><strong style="${p.qtd <= 3 ? 'color: var(--danger)' : ''}">${p.qtd}</strong></td>
-                <td>R$ ${p.venda.toFixed(2)}</td>
-                <td>
-                    <div class="acoes-flex">
-                        <button class="btn-add" title="Vender" onclick="adicionarAoCarrinho(${i})">Vender ➕</button>
-                        <button class="btn-edit" title="Editar Estoque" onclick="editarEstoque(${i})">✏️</button>
-                        <button class="btn-del" title="Excluir" onclick="excluirProduto(${i})">🗑</button>
-                    </div>
-                </td>
-            </tr>`;
-        });
-    }
+          <div class="hero-photo">
+            <img src="img/cervas.png" alt="Cervejas geladas Bom Gole">
+          </div>
+        </div>
+      </div>
+    </section>
 
-    function editarEstoque(index) {
-        const novaQtd = prompt(`Editar estoque de "${produtos[index].nome}":`, produtos[index].qtd);
-        if (novaQtd !== null && !isNaN(parseInt(novaQtd))) {
-            produtos[index].qtd = parseInt(novaQtd);
-            salvarDados();
-            renderProdutos();
-        }
-    }
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Sobre o depósito</p>
+          <h2>A bebida certa para cada momento.</h2>
+          <p>O Bom Gole nasceu para ser aquele depósito de confiança: visual moderno, atendimento simples e uma experiência direta para quem quer comprar bebida sem complicação.</p>
+        </div>
 
-    function adicionarAoCarrinho(index) {
-        const prod = produtos[index];
-        if (prod.qtd <= 0) return alert("Sem estoque!");
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon">🍺</div>
+            <h3>Bebidas geladas</h3>
+            <p>Cervejas e bebidas selecionadas para você chegar, escolher e levar tudo pronto para o seu momento.</p>
+          </article>
 
-        const itemNoCarrinho = carrinho.find(c => c.nome === prod.nome);
-        if (itemNoCarrinho) {
-            alterarQtd(carrinho.indexOf(itemNoCarrinho), 1);
-        } else {
-            prod.qtd--; 
-            carrinho.push({ ...prod, qtdVenda: 1 });
-            salvarDados();
-            renderProdutos();
-            alert("Adicionado!");
-        }
-    }
+          <article class="service-card">
+            <div class="icon">🧊</div>
+            <h3>Clima de resenha</h3>
+            <p>Uma marca com cara de fim de semana, churrasco, encontro com amigos e comemoração em família.</p>
+          </article>
 
-    function renderCarrinho() {
-        const tbody = document.getElementById('listaCarrinho');
-        tbody.innerHTML = '';
-        let total = 0;
+          <article class="service-card">
+            <div class="icon">📲</div>
+            <h3>Contato fácil</h3>
+            <p>Fale pelo WhatsApp, acompanhe as novidades pelo Instagram e tire suas dúvidas pelo formulário do site.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        carrinho.forEach((item, i) => {
-            const subtotal = item.qtdVenda * item.venda;
-            total += subtotal;
-            tbody.innerHTML += `<tr>
-                <td>${item.nome}</td>
-                <td>
-                    <div class="qtd-control">
-                        <button class="btn-qtd" onclick="alterarQtd(${i}, -1)">-</button>
-                        <span>${item.qtdVenda}</span>
-                        <button class="btn-qtd" onclick="alterarQtd(${i}, 1)">+</button>
-                    </div>
-                </td>
-                <td>R$ ${subtotal.toFixed(2)}</td>
-                <td><button class="btn-del" onclick="removerItemCarrinho(${i})">❌</button></td>
-            </tr>`;
-        });
-        document.getElementById('totalVenda').innerText = `Total: R$ ${total.toFixed(2)}`;
-    }
+    <section id="atendimento">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Como atendemos</p>
+          <h2>Simples, rápido e direto.</h2>
+          <p>Sem cardápio digital: este site é uma vitrine profissional para apresentar o Bom Gole e levar o cliente direto para o contato.</p>
+        </div>
 
-    function alterarQtd(index, valor) {
-        const item = carrinho[index];
-        const prodEstoque = produtos.find(p => p.nome === item.nome);
-        if (valor === 1 && prodEstoque.qtd > 0) {
-            prodEstoque.qtd--; item.qtdVenda++;
-        } else if (valor === -1 && item.qtdVenda > 1) {
-            prodEstoque.qtd++; item.qtdVenda--;
-        }
-        salvarDados();
-        renderCarrinho();
-    }
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon">🏪</div>
+            <h3>Compra no local</h3>
+            <p>Venha até o depósito, escolha suas bebidas e leve tudo com praticidade.</p>
+          </article>
 
-    function removerItemCarrinho(i) {
-        const prodEstoque = produtos.find(p => p.nome === carrinho[i].nome);
-        if (prodEstoque) prodEstoque.qtd += carrinho[i].qtdVenda;
-        carrinho.splice(i, 1);
-        salvarDados();
-        renderCarrinho();
-    }
+          <article class="service-card">
+            <div class="icon">💬</div>
+            <h3>Orçamentos</h3>
+            <p>Chame no WhatsApp para consultar disponibilidade, valores e opções para eventos.</p>
+          </article>
 
-    function finalizarVenda() {
-        if (carrinho.length === 0) return alert("Carrinho vazio!");
+          <article class="service-card">
+            <div class="icon">📸</div>
+            <h3>Novidades</h3>
+            <p>Acompanhe ofertas, horários e comunicados oficiais pelo Instagram do Bom Gole.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        let totalVenda = 0;
-        let totalCusto = 0;
-        let itensHtml = '';
+    <section id="localizacao">
+      <div class="container">
+        <div class="location-card">
+          <div class="location-info">
+            <p class="eyebrow">Onde estamos</p>
+            <h2>Bom Gole em Plataforma.</h2>
 
-        carrinho.forEach(item => {
-            const subtotal = item.qtdVenda * item.venda;
-            const subcusto = item.qtdVenda * item.compra;
-            totalVenda += subtotal;
-            totalCusto += subcusto;
-            itensHtml += `<div class="linha-nota"><span>${item.qtdVenda}x ${item.nome}</span> <span>R$ ${subtotal.toFixed(2)}</span></div>`;
-        });
+            <div class="info-list">
+              <div class="info-item">
+                <b>Endereço</b>
+                <span>R. Almeida Brandão, 2267 - Plataforma, Salvador</span>
+              </div>
 
-        const lucro = totalVenda - totalCusto;
+              <div class="info-item">
+                <b>Referência</b>
+                <span>Antigo Bar de Péricles</span>
+              </div>
 
-        // Gerar a Nota
-        document.getElementById('conteudoNota').innerHTML = `
-            <div class="nota-header">
-                <h3>BOM GOLE</h3>
-                <p>Recibo de Venda - ${new Date().toLocaleDateString()}</p>
+              <div class="info-item">
+                <b>Horário</b>
+                <span>Terça a sexta: 07:30 às 17:00<br>Sábado e domingo: 07:30 às 18:00</span>
+              </div>
             </div>
-            <div style="margin: 15px 0;">${itensHtml}</div>
-            <div class="nota-footer">
-                <div class="linha-nota"><strong>TOTAL:</strong> <strong>R$ ${totalVenda.toFixed(2)}</strong></div>
-                <div class="linha-nota lucro-destaque"><span>LUCRO OBTIDO:</span> <span>R$ ${lucro.toFixed(2)}</span></div>
+
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=-12.8970374,-38.4910884" target="_blank" rel="noopener">Abrir no mapa</a>
+          </div>
+
+          <div class="map-box">
+            <iframe 
+              src="https://www.google.com/maps?q=-12.8970374,-38.4910884&z=17&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container contact-wrap">
+        <div class="contact-panel">
+          <p class="eyebrow">Contato</p>
+          <h2>Fale com o Bom Gole.</h2>
+          <p>Quer tirar dúvidas, pedir orçamento ou saber mais sobre atendimento? Escolha um canal abaixo ou envie uma mensagem pelo formulário.</p>
+
+          <div class="social-buttons">
+            <a class="social-link" href="https://wa.me/5571992968165?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Bom%20Gole!" target="_blank" rel="noopener">
+              <span>WhatsApp</span><span>→</span>
+            </a>
+
+            <a class="social-link" href="https://instagram.com/soubomgole" target="_blank" rel="noopener">
+              <span>@soubomgole</span><span>→</span>
+            </a>
+
+            <a class="social-link" href="mailto:depoositobomgole@gmail.com">
+              <span>depoositobomgole@gmail.com</span><span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="contactForm">
+            <input type="hidden" name="_subject" value="Novo contato pelo site Bom Gole">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <div class="field">
+              <label for="name">Nome</label>
+              <input type="text" id="name" name="name" placeholder="Seu nome" required>
             </div>
-            <button class="btn-imprimir" onclick="fecharNota()">FECHAR E CONTINUAR</button>
-        `;
 
-        document.getElementById('modalNota').style.display = 'block';
-        carrinho = [];
-        salvarDados();
-    }
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="seuemail@email.com" required>
+            </div>
 
-    function fecharNota() {
-        document.getElementById('modalNota').style.display = 'none';
-        mostrar('estoque');
-    }
+            <div class="field">
+              <label for="phone">Telefone</label>
+              <input type="tel" id="phone" name="phone" placeholder="(71) 99999-9999">
+            </div>
 
-    function salvarDados() {
-        localStorage.setItem('produtos', JSON.stringify(produtos));
-    }
+            <div class="field">
+              <label for="message">Mensagem</label>
+              <textarea id="message" name="message" placeholder="Escreva sua mensagem..." required></textarea>
+            </div>
 
-    function excluirProduto(i) {
-        if (confirm("Excluir?")) { produtos.splice(i, 1); salvarDados(); renderProdutos(); }
-    }
-</script>
+            <button class="btn btn-primary" type="submit">Enviar mensagem</button>
+
+            <p class="form-message" id="formMessage" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Bom Gole Depósito de Bebidas. Cerveja sempre gelada, sempre é um Bom Gole.</div>
+  </footer>
+
+  <a class="float-whatsapp" href="https://wa.me/5571992968165?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Bom%20Gole!" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <path fill="currentColor" d="M16 .6C7.5.6.6 7.5.6 16c0 2.8.7 5.5 2.1 7.9L.6 31.4l7.7-2c2.3 1.3 4.9 2 7.6 2 8.5 0 15.4-6.9 15.4-15.4S24.5.6 16 .6zm0 28.2c-2.4 0-4.7-.7-6.6-1.9l-.5-.3-4.6 1.2 1.2-4.5-.3-.5c-1.3-2-2-4.3-2-6.7C3.2 9 9 3.2 16 3.2S28.8 9 28.8 16 23 28.8 16 28.8zm7-9.5c-.4-.2-2.3-1.1-2.6-1.2-.3-.1-.5-.2-.7.2-.2.3-.8 1.2-1 1.4-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-1-1.6-2.1-1.8-2.4-.2-.3 0-.5.1-.7.1-.1.3-.3.5-.6.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6 0-.2-.7-1.8-1-2.4-.3-.6-.6-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.7c.2.3 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.3 1.5.3 2.1.2.6-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
+    </svg>
+  </a>
+
+  <script src="script.js"></script>
 </body>
 </html>
